@@ -425,13 +425,17 @@ quran: [
         updateTopProgress(null);
         document.getElementById('mainTitle').innerHTML = `<i class="fas fa-praying-hands"></i> المسبحة`;
         document.getElementById('mainSubtitle').innerText = "ألا بذكر الله تطمئن القلوب";
-        document.getElementById('app').innerHTML = `
-<div class="card" style="text-align:center; cursor:pointer;" onclick="counts.tasbeeh++; save(); router();">
-    <div style="font-size:5rem; margin:20px 0;">${counts.tasbeeh}</div>
-    <button class="btn-unified" style="padding:20px 50px">سبّح</button>
-    <br><br>
-    <button class="btn-unified btn-secondary" onclick="event.stopPropagation(); counts.tasbeeh=0; save(); router();">تصفير</button>
-</div>`;
+        document.getElementById('app').innerHTML = `<div class="card" style="text-align:center"><div style="font-size:5rem; margin:20px 0;">${counts.tasbeeh}</div><button class="btn-unified" style="padding:20px 50px" onclick="counts.tasbeeh++; save(); router();">سبّح</button><br><br><button class="btn-unified btn-secondary" onclick="event.stopPropagation(); counts.tasbeeh=0; save(); router();">تصفير</button></div>`;
+
+// هذا الجزء يضمن العد عند الضغط على أي مكان في الشاشة دون تخريب التصميم
+document.body.onclick = function(event) {
+    // التأكد من أن المستخدم لم يضغط على زر التصفير أو أي زر آخر أسفل الشاشة
+    if (!event.target.closest('.btn-secondary') && !event.target.closest('footer') && !event.target.closest('.nav-bar')) {
+        counts.tasbeeh++; 
+        save(); 
+        router();
+    }
+};
         document.getElementById('btnTasbeeh').classList.add('active');
       }
       else { renderHome(); document.getElementById('btnHome').classList.add('active'); }
