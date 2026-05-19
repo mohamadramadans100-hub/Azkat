@@ -172,7 +172,7 @@
     <a href="#azkar" class="tool-btn" id="btnAzkar"><i class="fas fa-book-open"></i> <span>الأذكار</span></a>
     <a href="#quran" class="tool-btn" id="btnQuran"><i class="fas fa-quran"></i> <span>القرآن</span></a>
     <a href="#tasbeeh" class="tool-btn" id="btnTasbeeh"><i class="fas fa-praying-hands"></i> <span>المسبحة</span></a>
-    < class="tool-btn" id="btnThemeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i> <span id="themeText">ليلي</span></button>
+    <button class="tool-btn" id="btnThemeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i> <span id="themeText">ليلي</span></button>
   </div>
 
   <script>
@@ -425,40 +425,7 @@ quran: [
         updateTopProgress(null);
         document.getElementById('mainTitle').innerHTML = `<i class="fas fa-praying-hands"></i> المسبحة`;
         document.getElementById('mainSubtitle').innerText = "ألا بذكر الله تطمئن القلوب";
-        document.getElementById('app').innerHTML = `
-<div class="card" style="text-align:center">
-
-<div style="font-size:5rem; margin:20px 0;">
-${counts.tasbeeh}
-</div>
-
-<button class="btn-unified"
-style="padding:20px 50px"
-onclick="event.stopPropagation(); counts.tasbeeh++; save(); router();">
-سبّح
-</button>
-
-<br><br>
-
-<button class="btn-unified btn-secondary"
-onclick="event.stopPropagation(); counts.tasbeeh=0; save(); router();">
-تصفير
-</button>
-
-</div>
-`;
-
-// نخلي الضغط على الشاشة كلها يسبّح
-document.body.onclick = function(e){
-
-  // لو ضغط على زرار متعملش حاجة
-  if(e.target.tagName === 'BUTTON') return;
-
-  counts.tasbeeh++;
-  save();
-  router();
-
-};
+        document.getElementById('app').innerHTML = `<div class="card" style="text-align:center"><div style="font-size:5rem; margin:20px 0;">${counts.tasbeeh}</div><button class="btn-unified" style="padding:20px 50px" onclick="counts.tasbeeh++; save(); router();">سبّح</button><br><br><button class="btn-unified btn-secondary" onclick="counts.tasbeeh=0; save(); router();">تصفير</button></div>`;
         document.getElementById('btnTasbeeh').classList.add('active');
       }
       else { renderHome(); document.getElementById('btnHome').classList.add('active'); }
